@@ -23,16 +23,26 @@ export function pages(e: Edition): Record<string, string> {
   return out;
 }
 
-export function build(dir = "dist"): string[] {
+/** For previews on hosts without directory indexes: relative links ending in index.html. */
+export function relativize(html: string, path: string): string {
+  const up = "../".repeat(path.split("/").length - 1);
+  return html.replace(/(href)="\/([^"]*)"/g, (_m, attr, target: string) => `${attr}="${up}${target === "" || target.endsWith("/") ? `${target}index.html` : target}"`);
+}
+
+export function build(dir = "dist", relative = false): string[] {
   rmSync(dir, { recursive: true, force: true });
   const files = pages(edition());
   for (const [path, html] of Object.entries(files)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
-    writeFileSync(join(dir, path), html);
+    writeFileSync(join(dir, path), relative ? relativize(html, path) : html);
   }
   copyFileSync("src/styles.css", join(dir, "styles.css"));
   copyFileSync("public/favicon.svg", join(dir, "favicon.svg"));
   return Object.keys(files);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) console.log(`built ${build().length} pages into dist/`);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const relative = process.argv.includes("--relative");
+  const dir = relative ? "dist-preview" : "dist";
+  console.log(`built ${build(dir, relative).length} pages into ${dir}/`);
+}
