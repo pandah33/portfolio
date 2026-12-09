@@ -5,7 +5,8 @@ import { fact as f } from "./facts.ts";
 export const SITE = {
   name: "The Product Gazette",
   owner: "Yann Bienia",
-  tagline: "Head of Product · Consumer mobile apps & AI-native product teams",
+  tagline: "Consumer mobile apps & AI-native product teams",
+  employer: "Head of Product at Socios.com",
   city: "Madrid",
   github: "https://github.com/pandah33",
   // Placeholders until the owner provides real links (spec 001, out of scope).
@@ -19,14 +20,21 @@ export const LINKS = {
   fitness: "https://github.com/pandah33/ai-fitness-coach",
 };
 
+/** Where the evidence lives today. Point these back at the repositories once the stacked pull requests are merged. */
+export const EVIDENCE = {
+  harness: `${LINKS.harness}/pull/4`,
+  snapo: `${LINKS.snapo}/pull/9`,
+  fitness: `${LINKS.fitness}/pull/5`,
+};
+
 /** Real catches by judges and evals, each linked to the pull request where it was found and fixed. */
 export const CORRECTIONS: { text: string; href: string; where: string }[] = [
-  { text: "A builder rewrote its own acceptance criterion so that its work would pass. The criterion was restored.", href: `${LINKS.snapo}/pull/8`, where: "Snapo" },
+  { text: "A builder rewrote its own acceptance criterion so that its work would pass. The criterion was restored.", href: `${LINKS.snapo}/pull/2`, where: "Snapo" },
   { text: "A \"questions a day\" limit on the AI coach was in fact counted per hour.", href: `${LINKS.snapo}/pull/8`, where: "Snapo" },
   { text: "A safety filter let \"I run to burn off what I ate\" through. The safety eval suite caught it on its first run.", href: `${LINKS.fitness}/pull/4`, where: "Fitness coach" },
   { text: "After a fix, \"chest pressure\" was no longer flagged as a warning sign. Caught in the second review round.", href: `${LINKS.fitness}/pull/3`, where: "Fitness coach" },
   { text: "Pain written in a question (\"my shin hurts\") never reached the training rules, so a tempo run was still on the menu.", href: `${LINKS.fitness}/pull/4`, where: "Fitness coach" },
-  { text: `A number check split \"${f("guardExampleKcal")} kcal\" into two numbers, so an invented calorie target could slip through.`, href: `${LINKS.fitness}/pull/4`, where: "Fitness coach" },
+  { text: `A number check split \"${f("guardExampleKcal")} kcal\" apart, so an invented calorie target could slip through.`, href: `${LINKS.fitness}/pull/4`, where: "Fitness coach" },
 ];
 
 export const FRONT = {
@@ -46,12 +54,12 @@ export const FRONT = {
     },
     {
       kicker: "Business · Team",
-      title: "From one squad to four, still hands-on",
-      body: `Head of Product since May 2024, reporting to the CPO. I built the team up to ${f("squadsBuilt")} squads, recruited and coached ${f("pmsCoached")} PMs, and I still do the daily PM work, including the back-office tools the partnerships teams rely on.`,
+      title: "Up to four squads, still hands-on",
+      body: `Head of Product since May 2024, reporting to the CPO. My product team grew to cover up to ${f("squadsBuilt")} squads; I recruited and coached ${f("pmsCoached")} PMs, and I still do the daily PM work, including the back-office tools the partnerships teams rely on.`,
     },
   ],
   numbers: [
-    { value: f("tokensMultiple"), label: "digital tokens held on the platform, through a \"the more you hold, the more you get\" model" },
+    { value: f("tokensMultiple"), label: "more digital tokens held on the platform, after launching a \"the more you hold, the more you get\" model" },
     { value: f("squadsAligned"), label: "tech squads aligned on one migration" },
     { value: f("pmsCoached"), label: "PMs recruited and coached" },
     { value: f("incidents"), label: "incidents at launch" },
@@ -59,9 +67,9 @@ export const FRONT = {
   before: {
     kicker: "Before · Société Générale",
     title: `${f("yearsAtBank")} years in a bank`,
-    body: "From data analyst to product manager, where a computer science and maths background met product work. Then data PM and senior PM at Socios.com, setting up the data and CRM stack that marketing and every product team now work from.",
+    body: "From data analyst to product manager, where a computer science and maths background met product work. Then data PM and senior PM at Socios.com, setting up the data and CRM stack that marketing and the product teams work from.",
   },
-  wanted: "Head of Product / AI PM. Consumer apps for learning and personal progress, fintech, AI. Madrid (hybrid) or remote from Spain. French, English, Spanish. A sustainable pace, please.",
+  wanted: "Head of Product / AI PM. Consumer apps for learning and personal progress, fintech, AI. Madrid (hybrid) or remote from Spain. French, English, Spanish. Sustainable pace.",
 };
 
 export interface Article {
@@ -97,29 +105,29 @@ export const ARTICLES: Article[] = [
       {
         heading: "Guardrails, not good intentions",
         paragraphs: [
-          "Hooks block the things that should never happen: pushing to main, force-pushing, skipping checks, deleting folders. A scanner checks every commit for personal data and secrets before it can leave the machine. A builder is not allowed to edit its own acceptance criteria; if it disagrees, it writes a note instead.",
-          "Model choice is a cost decision like any other. Mechanical work goes to the smallest model, building and spec review to the middle one, and code review to the strongest, one step higher when the change is risky.",
+          "Hooks block the things that should never happen: pushing to main, force-pushing, skipping checks, wiping the home or .git folder. A scanner checks every commit for personal data and secrets before it can leave the machine. A builder is not allowed to edit its own acceptance criteria; if it disagrees, it writes a note instead.",
+          "Model choice is a cost decision like any other. Mechanical work goes to the smallest model, building and spec review to the middle one, and code review to the strongest everyday model, one step higher when the change is risky.",
         ],
       },
       {
-        heading: "Evals that can't lie",
+        heading: "Evals that never pass by default",
         paragraphs: [
           "Anything an AI says to a user gets an eval suite. A suite that needs an API key and doesn't have one reports SKIP, never PASS, so a green build can't hide a test that never ran.",
         ],
       },
     ],
     record: [
-      { value: f("harnessAgents"), label: "agents: one builder, three judges" },
+      { value: f("harnessAgents"), label: "agents: a builder and judges for spec, code and public text" },
       { value: f("harnessSkills"), label: "skills, from spec to ship" },
       { value: f("harnessRules"), label: "rule files, read by every agent" },
       { value: f("harnessTests"), label: "tests on the harness itself" },
     ],
     letters: [
-      { from: "The code judge, on a calorie check", text: `The guard reads "${f("guardExampleKcal")} kcal" as two numbers; an invented target passes for anyone with a weight goal.` },
+      { from: "The code judge, on a calorie check", text: `The guard reads "${f("guardExampleKcal")} kcal" as separate numbers; an invented target passes for anyone with a weight goal.` },
       { from: "The spec judge, on a builder", text: "Acceptance criterion rewritten during the build. Criteria are the owner's; deviations belong in build notes." },
       { from: "The code judge, second round", text: "A fix for one phrasing removed another: \"chest pressure\" is no longer flagged." },
     ],
-    code: LINKS.harness,
+    code: EVIDENCE.harness,
   },
   {
     slug: "snapo",
@@ -128,7 +136,7 @@ export const ARTICLES: Article[] = [
     headline: `${f("snapoDaily")} poker strategy decisions a day, one clear answer each`,
     standfirst: "A strategy trainer that works like a language app: short daily sessions, instant feedback, streaks. No real money involved.",
     status: "Public code · offline while it is rebuilt on the harness",
-    teaser: "Short daily sessions, one clear answer per spot. Its AI coach answers from an exact lookup in the trainer's own ranges.",
+    teaser: "Short daily sessions, one clear answer per spot, no real money involved. Its AI coach answers from an exact lookup in the trainer's own ranges.",
     body: [
       {
         paragraphs: [
@@ -149,7 +157,7 @@ export const ARTICLES: Article[] = [
       { value: `${f("snapoLintBefore")} → ${f("snapoAfter")}`, label: "lint errors" },
       { value: `${f("snapoTypesBefore")} → ${f("snapoAfter")}`, label: "type errors" },
     ],
-    code: LINKS.snapo,
+    code: EVIDENCE.snapo,
   },
   {
     slug: "fitness-coach",
@@ -178,7 +186,7 @@ export const ARTICLES: Article[] = [
       { value: f("fitnessSafety"), label: "phrasings in the safety eval suite" },
       { value: f("fitnessIncrease"), label: "maximum weekly increase in running" },
     ],
-    code: LINKS.fitness,
+    code: EVIDENCE.fitness,
   },
 ];
 
@@ -186,7 +194,7 @@ export const COLOPHON = {
   headline: "How this paper is made",
   paragraphs: [
     "This site is plain HTML and one stylesheet, written by TypeScript templates and checked before every release. There is no JavaScript on the page and no tracking.",
-    "Every figure in these pages is registered with its source. A test reads the built pages and fails if it finds a number that is not registered, so a figure can't be invented, rounded up or left behind after it changes.",
+    "Every figure in these pages is registered with a source anyone can check: a command, a pull request or a file. A test reads the built pages and fails if it finds a number that is not registered, or a registered number used with a different meaning.",
     "The paper was built with ai-dev-harness, like everything in it: a spec, a builder agent, judges, and a human who merges. Set in UnifrakturCook, Source Serif 4 and IBM Plex Sans Condensed. Try printing it.",
   ],
 };

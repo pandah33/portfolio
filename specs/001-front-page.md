@@ -42,3 +42,15 @@ in `content/` so text changes never touch layout code.
 
 ## Follow-ups
 - Back issues: one edition per release, generated from merged PRs.
+
+## Build notes
+- A `--relative` preview build (`dist-preview/`) exists for hosts without directory indexes (used for the private preview); the published site uses `dist/`.
+- "Code" links point to the open stacked pull requests (`EVIDENCE` in content/pages.ts) until they are merged; then point them back at the repositories.
+
+### Judge round 1 (opus, combined spec/code/public) → fixes
+- Snapo record no longer overlaps ("25 → 0" column sizes to content). Correction about the rewritten criterion now links to Snapo #2.
+- Fitness test count updated to 87 with a PR as source; colophon no longer claims figures can't go stale.
+- Number test hardened: exact value and suffix, the figure must sit near a word from its fact's label ("4 squads" passes, "4 years" fails), numbers touching letters, years only as dates, only "PR #n" stripped, title/alt/aria-label/meta scanned, spelled-out numbers registered.
+- Harness wording corrected (what the hooks block, model routing); judgeRounds source fixed.
+- Wording: "no real money" moved from the masthead to Snapo; "6× more digital tokens…"; "My product team grew to cover up to 4 squads"; employer in the owner line; "Evals that never pass by default".
+- Print: three-column masthead, wrapped URLs, code links printed. 9 tests (the number checks are now two of them).

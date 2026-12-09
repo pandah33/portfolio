@@ -2,46 +2,76 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pages } from "../scripts/build.ts";
-import { FACTS } from "../content/facts.ts";
+import { FACTS, type Fact } from "../content/facts.ts";
 import { CORRECTIONS, ARTICLES } from "../content/pages.ts";
 
 const EDITION = { date: new Date("2026-12-09T12:00:00Z"), commit: "abc1234" };
 const SITE = pages(EDITION);
 
-/** Visible text: no tags, scripts, styles, attributes or the commit hash. */
+/** Text a reader can see or hear: body text plus title, meta description, alt and aria-label. The commit hash is excluded. */
 function visibleText(html: string): string {
-  return html
+  const attrs = [...html.matchAll(/(?:aria-label|alt|content)="([^"]*)"/g)].map((m) => m[1]).filter((v) => !/^(width=|light dark|text\/)/.test(v));
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  const body = html
     .replace(/<head>[\s\S]*?<\/head>/, " ")
     .replace(/<code class="sha">[\s\S]*?<\/code>/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/\s+/g, " ");
+    .replace(/<[^>]+>/g, " ");
+  return [title, ...attrs, body].join(" ")
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'")
+    .normalize("NFKC").replace(/\s+/g, " ");
 }
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
-/** Numbers that are dates (years, "9 December", "May 2024") or labels ("Fig. 1", "PR #8") are not figures. */
+/** Only real dates ("9 December 2026", "May 2024", "since 2024") and figure labels ("Fig. 1", "PR #8") are not figures. */
 function stripNonFigures(t: string): string {
   return t
-    .replace(new RegExp(`\\b\\d{1,2} (${MONTHS})\\b`, "g"), " ")
-    .replace(/\b(19|20)\d{2}\b/g, " ")
+    .replace(new RegExp(`\\b(\\d{1,2} )?(${MONTHS})( \\d{4})?\\b`, "g"), " ")
+    .replace(/\b(since|in) (19|20)\d{2}\b/g, " ")
     .replace(/\bFig\. \d+\b/g, " ")
-    .replace(/#\d+/g, " ");
+    .replace(/\bSource Serif 4\b/g, " ")
+    .replace(/\bPR #\d+/g, " ");
 }
 
-test("AC4: every number in visible text is a registered fact", () => {
-  const allowed = new Set(Object.values(FACTS).flatMap((f) => [f.value, f.value.replace(/[×%]|th$/g, "")]));
-  for (const [path, html] of Object.entries(SITE)) {
-    const text = stripNonFigures(visibleText(html));
-    for (const m of text.matchAll(/(?<![A-Za-z\d])\d+(?:[.,]\d+)*(?:×|%|th)?/g)) {
-      assert.ok(allowed.has(m[0]) || allowed.has(m[0].replace(/[×%]|th$/g, "")), `${path}: unregistered number "${m[0]}" in …${text.slice(Math.max(0, (m.index ?? 0) - 40), (m.index ?? 0) + 20)}…`);
-    }
+/** Words with digits inside them that are names, not figures. */
+const NAMES_WITH_DIGITS = new Set(["pandah33", "github.com/pandah33"]);
+const NUMBER_WORDS = /\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred|thousand|million|dozen)\b/gi;
+
+const FACT_LIST: Fact[] = Object.values(FACTS);
+const STOP = new Set(["the", "and", "with", "that", "from", "into", "same", "words", "most", "least", "about", "after", "before", "each", "every"]);
+const keywords = (label: string) => label.toLowerCase().match(/[a-z]{4,}/g)!.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, ""));
+
+/** A figure must sit near a word from the label of a fact with that exact value: "4 squads" is fine, "4 years" is not. */
+function meaningMatches(token: string, text: string, index: number): boolean {
+  const near = text.slice(Math.max(0, index - 60), index + token.length + 60).toLowerCase();
+  return FACT_LIST.some((f) => f.value.toLowerCase() === token.toLowerCase() && keywords(f.label).some((k) => near.includes(k)));
+}
+
+function figureProblems(html: string): string[] {
+  const values = new Set(FACT_LIST.map((f) => f.value));
+  const words = new Set(FACT_LIST.map((f) => f.value.toLowerCase()));
+  const text = stripNonFigures(visibleText(html));
+  const problems: string[] = [];
+  for (const m of text.matchAll(/\S*\d\S*/g)) {
+    const token = m[0].replace(/^[("'“]+|[)"'”.,;:!?…]+$/g, "");
+    if (NAMES_WITH_DIGITS.has(token)) continue;
+    // A figure is a number with an optional suffix; it must match a registered value exactly.
+    const fig = token.match(/^(\d+(?:[.,]\d+)*)(×|%|th)?$/);
+    if (!fig) { problems.push(token); continue; }
+    if (!values.has(token) || !meaningMatches(token, text, m.index ?? 0)) problems.push(token);
   }
+  for (const m of text.matchAll(NUMBER_WORDS)) if (!words.has(m[0].toLowerCase()) || !meaningMatches(m[0], text, m.index ?? 0)) problems.push(m[0]);
+  return problems;
+}
+
+test("AC4: every figure a reader sees is a registered fact, used with its own suffix", () => {
+  for (const [path, html] of Object.entries(SITE)) assert.deepEqual(figureProblems(html), [], path);
 });
 
-test("AC4: the number check fails on an invented figure", () => {
-  const text = stripNonFigures(visibleText("<p>We grew revenue 37% in 3 months, on 9 December 2026.</p>"));
-  const found = [...text.matchAll(/(?<![A-Za-z\d])\d+(?:[.,]\d+)*(?:×|%|th)?/g)].map((m) => m[0]);
-  assert.deepEqual(found, ["37%", "3"]);
+test("AC4: the figure check catches invented, reused and disguised numbers", () => {
+  const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads",
+    '<img alt="37 reviews">', '<a aria-label="up 40%">x</a>', "<title>12 wins</title>", "37 %"];
+  for (const c of cases) assert.notDeepEqual(figureProblems(c), [], c);
+  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "12 tech squads"]) assert.deepEqual(figureProblems(c), [], c);
 });
 
 test("every fact has a source and is used somewhere", () => {
@@ -60,7 +90,8 @@ test("AC5: public wording rules", () => {
     const t = visibleText(html);
     for (const re of banned) assert.doesNotMatch(t, re, `${path}: ${re}`);
   }
-  assert.match(visibleText(SITE["index.html"]), /No real money/);
+  assert.match(visibleText(SITE["index.html"]), /no real money/i);
+  for (const [path, html] of Object.entries(SITE)) assert.doesNotMatch(visibleText(html), /\b(on-?chain|DeFi|airdrops?|mint(ing)?|self-?custody)\b/i, path);
 });
 
 test("AC1–AC3: pages and their parts", () => {

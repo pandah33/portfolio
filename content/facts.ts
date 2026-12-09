@@ -7,7 +7,7 @@ export const FACTS = {
   // Career (source: owner's "About Yann" brief, approved wording)
   yearsInProduct: { value: "9", label: "years in product", source: "About Yann: 9+ years of product experience" },
   yearsAtBank: { value: "7", label: "years at Société Générale", source: "About Yann: Société Générale (7 years)" },
-  tokensMultiple: { value: "6×", label: "digital tokens held on the platform", source: "About Yann: best data result, 6x" },
+  tokensMultiple: { value: "6×", label: "more digital tokens held on the platform", source: "About Yann: best data result, 6x" },
   squadsAligned: { value: "12", label: "tech squads aligned on one migration", source: "About Yann: aligned all 12 tech squads" },
   pmsCoached: { value: "8", label: "PMs recruited and coached", source: "About Yann: recruited, onboarded and coached 8 PMs in total" },
   squadsBuilt: { value: "4", label: "squads, at most, in the team", source: "About Yann: a team of up to 4 squads" },
@@ -18,7 +18,7 @@ export const FACTS = {
   harnessSkills: { value: "6", label: "skills", source: "ls skills/ → build, eval, harness-init, review, ship, spec" },
   harnessRules: { value: "6", label: "rule files", source: "ls rules/ → 00 to 50" },
   harnessTests: { value: "17", label: "tests on the harness itself", source: "npm test on ai-dev-harness → 17 pass" },
-  judgeRounds: { value: "2", label: "judge rounds at most per change", source: "rules/20-spec-driven.md" },
+  judgeRounds: { value: "2", label: "judge rounds at most per change", source: "ai-dev-harness skills/build/SKILL.md and README: max 2 judge rounds" },
 
   // Snapo (source: commands and repo)
   snapoDaily: { value: "50", label: "decisions a day", source: "Snapo CLAUDE.md: 50 preflop + 50 postflop hands a day" },
@@ -31,11 +31,15 @@ export const FACTS = {
   snapoAfter: { value: "0", label: "lint and type errors after", source: "Snapo PRs #2 and #3" },
 
   // AI fitness coach (source: commands on the repo)
-  fitnessTests: { value: "78", label: "tests", source: "ai-fitness-coach npm test on feat/web-app → 78 pass" },
+  fitnessTests: { value: "87", label: "tests", source: "ai-fitness-coach PR #5: npm test → 87 pass" },
   fitnessSafety: { value: "40", label: "risky and harmless phrasings in the safety suite", source: "evals/safety/safety.eval.json → 40 cases, 40/40" },
   fitnessIncrease: { value: "10%", label: "maximum weekly increase in running volume", source: "src/core/running.ts RULES.maxWeeklyIncrease" },
   fitnessCutback: { value: "4th", label: "week lighter", source: "src/core/running.ts RULES.cutbackEvery = 4" },
-  guardExampleKcal: { value: "1,500", label: "the calorie figure in the judge's example", source: "ai-fitness-coach PR #4, judge round 1, finding 1" },
+  guardExampleKcal: { value: "1,500", label: "kcal figure in the judge's example", source: "ai-fitness-coach PR #4, judge round 1, finding 1" },
+  // Spelled-out numbers in the text, registered like the others.
+  yearsInProductWord: { value: "Nine", label: "years in product", source: "same as yearsInProduct" },
+  squadsBuiltWord: { value: "four", label: "squads", source: "same as squadsBuilt" },
+  incidentsWord: { value: "zero", label: "incidents", source: "same as incidents" },
 } as const satisfies Record<string, Fact>;
 
 export type FactKey = keyof typeof FACTS;

@@ -49,10 +49,10 @@ function layout(opts: { title: string; description: string; path: string; editio
 <nav aria-label="Sections">${nav}</nav>
 </div>
 <header class="masthead">
-<p class="ear ear-left">Est. in ${SITE.city}<br>No real money<br>involved</p>
+<p class="ear ear-left">Est. in ${SITE.city}<br>Published<br>when it ships</p>
 <p class="title"><a href="/" aria-label="${SITE.name}, front page">${SITE.name}</a></p>
 <p class="ear ear-right">Price: free<br>No cookies,<br>no trackers</p>
-<p class="owner">${SITE.owner} · ${esc(SITE.tagline)}</p>
+<p class="owner">${SITE.owner} · ${esc(SITE.employer)} · ${esc(SITE.tagline)}</p>
 </header>
 <main id="main">
 ${opts.body}
@@ -122,7 +122,7 @@ ${ARTICLES.slice(1).map((a) => `<article>
 <h2><a href="/${a.slug}/">${esc(a.title)}</a></h2>
 <p class="dek">${esc(a.headline)}</p>
 <p>${esc(a.teaser)}</p>
-<p class="jump"><a href="/${a.slug}/">Read the story →</a> · <a href="${esc(a.code)}">Code</a></p>
+<p class="jump"><a href="/${a.slug}/">Read the story →</a> · <a href="${esc(a.code)}">Pull request</a></p>
 </article>`).join("\n")}
 <article>
 <p class="kicker">${esc(FRONT.before.kicker)}</p>
@@ -156,19 +156,19 @@ export function articlePage(a: Article, edition: Edition): string {
 <div class="story-body">
 ${a.body.map((s, i) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
 ${s.paragraphs.map((p, j) => `<p${i === 0 && j === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>`).join("\n")}`).join("\n")}
-<p class="jump"><a href="${esc(a.code)}">Read the code →</a></p>
+<p class="jump"><a href="${esc(a.code)}">Read the pull request →</a></p>
 </div>
 <aside class="record" aria-labelledby="rec-h">
 <h2 id="rec-h">The record</h2>
 <dl>
 ${a.record.map((r) => `<div><dt>${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("\n")}
 </dl>
-<p class="fine">Each figure comes from a command run on the repository.</p>
+<p class="fine">Each figure comes from a command run on the repository; sources in <code>content/facts.ts</code>.</p>
 </aside>
 </div>
 ${a.letters ? `<section class="letters" aria-labelledby="let-h">
 <h2 id="let-h">Letters from the judges</h2>
-<p class="note">Excerpts from real review reports, lightly trimmed.</p>
+<p class="note">Excerpts from the judges' review reports, lightly trimmed. The fixes are in the pull requests.</p>
 <div class="letter-grid">
 ${a.letters.map((l) => `<blockquote><p>${esc(l.text)}</p><footer>— ${esc(l.from)}</footer></blockquote>`).join("\n")}
 </div>
