@@ -54,3 +54,9 @@ in `content/` so text changes never touch layout code.
 - Harness wording corrected (what the hooks block, model routing); judgeRounds source fixed.
 - Wording: "no real money" moved from the masthead to Snapo; "6× more digital tokens…"; "My product team grew to cover up to 4 squads"; employer in the owner line; "Evals that never pass by default".
 - Print: three-column masthead, wrapped URLs, code links printed. 9 tests (the number checks are now two of them).
+
+### Judge round 2 (sonnet, combined) → fixes, verified by command only (last round)
+- Print: corrections URLs no longer printed, page breaks allowed inside long blocks; the front page prints with the lead story on page 1 (A4, checked by PDF render).
+- Figure check tightened: the figure must be followed within the same phrase by a whole word of its own label (or preceded by one); `title` and `aria-description` attributes scanned; full list of number words.
+- Masthead ear "Est. 2026 in Madrid"; harness agents label aligned with the page; colophon no longer overclaims; a line under Corrections and The record says the fixes sit in open pull requests until merged.
+- Known limit: the meaning check is a heuristic on nearby words, not a proof.

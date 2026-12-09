@@ -49,7 +49,7 @@ function layout(opts: { title: string; description: string; path: string; editio
 <nav aria-label="Sections">${nav}</nav>
 </div>
 <header class="masthead">
-<p class="ear ear-left">Est. in ${SITE.city}<br>Published<br>when it ships</p>
+<p class="ear ear-left">Est. 2026<br>in ${SITE.city}</p>
 <p class="title"><a href="/" aria-label="${SITE.name}, front page">${SITE.name}</a></p>
 <p class="ear ear-right">Price: free<br>No cookies,<br>no trackers</p>
 <p class="owner">${SITE.owner} · ${esc(SITE.employer)} · ${esc(SITE.tagline)}</p>
@@ -91,7 +91,7 @@ ${FRONT.lead.map((p, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>
 <ol>
 ${CORRECTIONS.map((c) => `<li>${esc(c.text)} <a href="${esc(c.href)}" class="src">${esc(c.where)} PR →</a></li>`).join("\n")}
 </ol>
-<p class="fine">The builder in every case was an AI too.</p>
+<p class="fine">The builder in every case was an AI too. The fixes sit in open pull requests until they are merged.</p>
 </section>
 <figure class="flow">
 <ol class="flow-steps" aria-label="How every change ships">
@@ -163,7 +163,7 @@ ${s.paragraphs.map((p, j) => `<p${i === 0 && j === 0 ? ' class="dropcap"' : ""}>
 <dl>
 ${a.record.map((r) => `<div><dt>${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("\n")}
 </dl>
-<p class="fine">Each figure comes from a command run on the repository; sources in <code>content/facts.ts</code>.</p>
+<p class="fine">Each figure comes from a command run on the code in the linked pull request, which is open until merged; sources in <code>content/facts.ts</code>.</p>
 </aside>
 </div>
 ${a.letters ? `<section class="letters" aria-labelledby="let-h">

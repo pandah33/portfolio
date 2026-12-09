@@ -141,7 +141,7 @@ export const ARTICLES: Article[] = [
       {
         paragraphs: [
           `Snapo started as my own study tool: about ${f("snapoPreflop")} validated preflop decisions and ${f("snapoPostflop")} postflop drills. Answers stay on the server until you have answered, daily limits are enforced by the database, and streaks only move through database triggers.`,
-          `It was the first project moved onto the harness. The first pull requests cleaned it up: ${f("snapoLintBefore")} lint errors and ${f("snapoTypesBefore")} type errors brought down to ${f("snapoAfter")}, an old sign-in method removed, and a security hole found and closed along the way.`,
+          `It was the first project moved onto the harness. The first pull requests cleaned it up: ${f("snapoLintBefore")} lint errors and ${f("snapoTypesBefore")} type errors brought down to ${f("snapoAfter")} errors, an old sign-in method removed, and a security hole found and closed along the way.`,
         ],
       },
       {
@@ -194,7 +194,7 @@ export const COLOPHON = {
   headline: "How this paper is made",
   paragraphs: [
     "This site is plain HTML and one stylesheet, written by TypeScript templates and checked before every release. There is no JavaScript on the page and no tracking.",
-    "Every figure in these pages is registered with a source anyone can check: a command, a pull request or a file. A test reads the built pages and fails if it finds a number that is not registered, or a registered number used with a different meaning.",
+    "Every figure in these pages is registered with a source anyone can check: a command, a pull request or a file. A test reads the built pages and fails if it finds a number that is not registered, and checks that each figure sits next to the words it describes.",
     "The paper was built with ai-dev-harness, like everything in it: a spec, a builder agent, judges, and a human who merges. Set in UnifrakturCook, Source Serif 4 and IBM Plex Sans Condensed. Try printing it.",
   ],
 };

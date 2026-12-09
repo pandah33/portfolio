@@ -10,7 +10,7 @@ const SITE = pages(EDITION);
 
 /** Text a reader can see or hear: body text plus title, meta description, alt and aria-label. The commit hash is excluded. */
 function visibleText(html: string): string {
-  const attrs = [...html.matchAll(/(?:aria-label|alt|content)="([^"]*)"/g)].map((m) => m[1]).filter((v) => !/^(width=|light dark|text\/)/.test(v));
+  const attrs = [...html.matchAll(/(?:aria-label|aria-description|alt|title|content)="([^"]*)"/g)].map((m) => m[1]).filter((v) => !/^(width=|light dark|text\/)/.test(v));
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
   const body = html
     .replace(/<head>[\s\S]*?<\/head>/, " ")
@@ -26,7 +26,7 @@ const MONTHS = "January|February|March|April|May|June|July|August|September|Octo
 function stripNonFigures(t: string): string {
   return t
     .replace(new RegExp(`\\b(\\d{1,2} )?(${MONTHS})( \\d{4})?\\b`, "g"), " ")
-    .replace(/\b(since|in) (19|20)\d{2}\b/g, " ")
+    .replace(/\b(since|in|Est\.) (19|20)\d{2}\b/g, " ")
     .replace(/\bFig\. \d+\b/g, " ")
     .replace(/\bSource Serif 4\b/g, " ")
     .replace(/\bPR #\d+/g, " ");
@@ -34,16 +34,20 @@ function stripNonFigures(t: string): string {
 
 /** Words with digits inside them that are names, not figures. */
 const NAMES_WITH_DIGITS = new Set(["pandah33", "github.com/pandah33"]);
-const NUMBER_WORDS = /\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred|thousand|million|dozen)\b/gi;
+const NUMBER_WORDS = /\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|dozen|half|double|triple|twice)\b/gi;
 
 const FACT_LIST: Fact[] = Object.values(FACTS);
 const STOP = new Set(["the", "and", "with", "that", "from", "into", "same", "words", "most", "least", "about", "after", "before", "each", "every"]);
 const keywords = (label: string) => label.toLowerCase().match(/[a-z]{4,}/g)!.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, ""));
 
-/** A figure must sit near a word from the label of a fact with that exact value: "4 squads" is fine, "4 years" is not. */
+/** A figure must be followed (within the same phrase, a few words) by a whole word from its own fact's label:
+ * "4 squads" passes, "4 years" or "fired 8 PMs … squads" elsewhere in the paragraph does not. */
 function meaningMatches(token: string, text: string, index: number): boolean {
-  const near = text.slice(Math.max(0, index - 60), index + token.length + 60).toLowerCase();
-  return FACT_LIST.some((f) => f.value.toLowerCase() === token.toLowerCase() && keywords(f.label).some((k) => near.includes(k)));
+  const after = text.slice(index + token.length, index + token.length + 40).split(/[.;:!?(]/)[0].toLowerCase();
+  const before = text.slice(Math.max(0, index - 25), index).split(/[.;:!?)]/).pop()!.toLowerCase();
+  const words = new Set([...after.matchAll(/[a-z]+/g)].slice(0, 4).map((m) => m[0].replace(/s$/, "")));
+  const beforeWords = new Set([...before.matchAll(/[a-z]+/g)].slice(-2).map((m) => m[0].replace(/s$/, "")));
+  return FACT_LIST.some((f) => f.value.toLowerCase() === token.toLowerCase() && keywords(f.label).some((k) => words.has(k) || beforeWords.has(k)));
 }
 
 function figureProblems(html: string): string[] {
@@ -68,7 +72,7 @@ test("AC4: every figure a reader sees is a registered fact, used with its own su
 });
 
 test("AC4: the figure check catches invented, reused and disguised numbers", () => {
-  const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads",
+  const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "fired 8 people", '<a title="37">x</a>', "sixty squads", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads",
     '<img alt="37 reviews">', '<a aria-label="up 40%">x</a>', "<title>12 wins</title>", "37 %"];
   for (const c of cases) assert.notDeepEqual(figureProblems(c), [], c);
   for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "12 tech squads"]) assert.deepEqual(figureProblems(c), [], c);

@@ -154,11 +154,11 @@ h1, h2, h3 { text-wrap: balance; }
   .ear-left { grid-column: 1; }
   .ear-right { grid-column: 3; }
   .owner { grid-column: 1 / -1; }
-  .src { white-space: normal; }
-  .corrections a::after, .jump a::after { display: block; word-break: break-all; }
+  .corrections { break-inside: auto; }
+  .jump a::after { display: block; word-break: break-all; text-transform: none; }
   .paper { max-width: none; padding: 0; }
-  .story-body a[href^="http"]::after, .corrections a::after, .jump a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
+  .story-body a[href^="http"]::after, .jump a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; text-transform: none; }
   .flow-steps { background: none; color: #000; border: 1px solid #000; }
   .flow-steps li.human { background: none; color: #000; font-weight: 600; }
-  article, aside, blockquote { break-inside: avoid; }
+  blockquote, .numbers, .record, .flow, .classified { break-inside: avoid; }
 }

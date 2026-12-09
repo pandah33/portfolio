@@ -14,7 +14,7 @@ export const FACTS = {
   incidents: { value: "0", label: "incidents at launch", source: "About Yann: zero incidents" },
 
   // ai-dev-harness (source: commands run on the repo)
-  harnessAgents: { value: "4", label: "agents: one builder, three judges", source: "ls agents/ → builder, judge-code, judge-public, judge-spec" },
+  harnessAgents: { value: "4", label: "agents: a builder and judges for spec, code and public text", source: "ls agents/ → builder, judge-code, judge-public, judge-spec" },
   harnessSkills: { value: "6", label: "skills", source: "ls skills/ → build, eval, harness-init, review, ship, spec" },
   harnessRules: { value: "6", label: "rule files", source: "ls rules/ → 00 to 50" },
   harnessTests: { value: "17", label: "tests on the harness itself", source: "npm test on ai-dev-harness → 17 pass" },
@@ -33,7 +33,7 @@ export const FACTS = {
   // AI fitness coach (source: commands on the repo)
   fitnessTests: { value: "87", label: "tests", source: "ai-fitness-coach PR #5: npm test → 87 pass" },
   fitnessSafety: { value: "40", label: "risky and harmless phrasings in the safety suite", source: "evals/safety/safety.eval.json → 40 cases, 40/40" },
-  fitnessIncrease: { value: "10%", label: "maximum weekly increase in running volume", source: "src/core/running.ts RULES.maxWeeklyIncrease" },
+  fitnessIncrease: { value: "10%", label: "maximum increase in running volume per week", source: "src/core/running.ts RULES.maxWeeklyIncrease" },
   fitnessCutback: { value: "4th", label: "week lighter", source: "src/core/running.ts RULES.cutbackEvery = 4" },
   guardExampleKcal: { value: "1,500", label: "kcal figure in the judge's example", source: "ai-fitness-coach PR #4, judge round 1, finding 1" },
   // Spelled-out numbers in the text, registered like the others.
