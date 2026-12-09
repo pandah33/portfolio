@@ -23,7 +23,7 @@ export const LINKS = {
 /** Where the evidence lives today. Point these back at the repositories once the stacked pull requests are merged. */
 export const EVIDENCE = {
   harness: `${LINKS.harness}/pull/4`,
-  snapo: `${LINKS.snapo}/pull/9`,
+  snapo: `${LINKS.snapo}/pull/10`,
   fitness: `${LINKS.fitness}/pull/5`,
 };
 
