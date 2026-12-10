@@ -126,17 +126,18 @@ test("AC8: no runtime JavaScript, no trackers; fonts are the only external host"
   for (const [path, html] of Object.entries(SITE)) {
     assert.doesNotMatch(html, /<script|on(click|load|error)=/i, path);
     const hosts = new Set([...html.matchAll(/(?:src|href)="https?:\/\/([^/"]+)/g)].map((m) => m[1]));
-    const external = [...hosts].filter((h) => !/^(fonts\.googleapis\.com|fonts\.gstatic\.com|github\.com)$/.test(h));
+    const external = [...hosts].filter((h) => !/^(fonts\.googleapis\.com|fonts\.gstatic\.com|github\.com|www\.linkedin\.com)$/.test(h));
     assert.deepEqual(external, [], path);
     const loaded = [...html.matchAll(/<(?:link|img|iframe)[^>]+(?:src|href)="https?:\/\/([^/"]+)/g)].map((m) => m[1]).filter((h) => !h.startsWith("fonts."));
     assert.deepEqual(loaded, [], `${path}: only fonts are loaded from outside`);
   }
 });
 
-test("contact links are placeholders until the owner provides them", () => {
+test("contact: LinkedIn provided by the owner; email stays a placeholder until given", () => {
   const front = SITE["index.html"];
-  assert.doesNotMatch(front, /mailto:|linkedin\.com/);
-  assert.match(front, /link coming/);
+  assert.match(front, /href="https:\/\/www\.linkedin\.com\/in\/yann-bienia-47867ba7\/"/);
+  assert.doesNotMatch(front, /mailto:/);
+  assert.match(front, /address coming/);
 });
 
 // WCAG contrast for each text/background pair, in the day and night editions.

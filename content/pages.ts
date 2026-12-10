@@ -10,7 +10,7 @@ export const SITE = {
   city: "Madrid",
   github: "https://github.com/pandah33",
   // Placeholders until the owner provides real links (spec 001, out of scope).
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/yann-bienia-47867ba7/" as string | null,
   email: null as string | null,
 };
 
