@@ -9,8 +9,8 @@ export const FACTS = {
   yearsAtBank: { value: "7", label: "years at Société Générale", source: "About Yann: Société Générale (7 years)" },
   tokensMultiple: { value: "6×", label: "more digital tokens held on the platform", source: "About Yann: best data result, 6x" },
   squadsAligned: { value: "12", label: "tech squads aligned on one migration", source: "About Yann: aligned all 12 tech squads" },
-  pmsCoached: { value: "8", label: "PMs recruited and coached", source: "About Yann: recruited, onboarded and coached 8 PMs in total" },
-  squadsBuilt: { value: "4", label: "squads, at most, in the team", source: "About Yann: a team of up to 4 squads" },
+  pmsCoached: { value: "8", label: "PMs hired, onboarded and coached in total", source: "CV 2026: hired, onboarded and coached 8 PMs in total" },
+  squadsBuilt: { value: "4", label: "PMs at most in the product team I built and led", source: "CV 2026: built and led a product team of up to 4 PMs" },
   incidents: { value: "0", label: "incidents at launch", source: "About Yann: zero incidents" },
 
   // ai-dev-harness (source: commands run on the repo)
@@ -38,7 +38,7 @@ export const FACTS = {
   guardExampleKcal: { value: "1,500", label: "kcal figure in the judge's example", source: "ai-fitness-coach PR #4, judge round 1, finding 1" },
   // Spelled-out numbers in the text, registered like the others.
   yearsInProductWord: { value: "Nine", label: "years in product", source: "same as yearsInProduct" },
-  squadsBuiltWord: { value: "four", label: "squads", source: "same as squadsBuilt" },
+  squadsBuiltWord: { value: "four", label: "PMs in the team", source: "same as squadsBuilt" },
   incidentsWord: { value: "zero", label: "incidents", source: "same as incidents" },
 } as const satisfies Record<string, Fact>;
 

@@ -27,8 +27,8 @@ dependencies. Dev dependencies: TypeScript and Node types only.
 - **No invented numbers.** Every figure in visible text is registered in `content/facts.ts` with
   its source. Tests fail on any unregistered number.
 - **Public wording rules** (from the owner): no crypto jargon (say "digital tokens", "wallet where
-  users own their keys"); no user numbers from employers; "up to 4 squads", "8 PMs recruited &
-  coached" — never "team of 8 PMs"; don't claim to have led the AI factory alone or to manage
+  users own their keys"); no user numbers from employers; "a product team of up to 4 PMs", "8 PMs hired,
+  onboarded & coached" (CV 2026 wording) — never "team of 8 PMs"; don't claim to have led the AI factory alone or to manage
   engineers; the poker app is strategy training with no real money.
 - **No runtime JavaScript, no tracking.**
 - **Text sounds like Yann wrote it**: plain, first person where it fits, no hype words.

@@ -37,8 +37,8 @@ const NAMES_WITH_DIGITS = new Set(["pandah33", "github.com/pandah33"]);
 const NUMBER_WORDS = /\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|dozen|half|double|triple|twice)\b/gi;
 
 const FACT_LIST: Fact[] = Object.values(FACTS);
-const STOP = new Set(["the", "and", "with", "that", "from", "into", "same", "words", "most", "least", "about", "after", "before", "each", "every"]);
-const keywords = (label: string) => label.toLowerCase().match(/[a-z]{4,}/g)!.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, ""));
+const STOP = new Set(["the", "and", "for", "per", "led", "all", "one", "out", "with", "that", "from", "into", "same", "words", "most", "least", "about", "after", "before", "each", "every"]);
+const keywords = (label: string) => label.toLowerCase().match(/[a-z]{3,}/g)!.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, ""));
 
 /** A figure must be followed (within the same phrase, a few words) by a whole word from its own fact's label:
  * "4 squads" passes, "4 years" or "fired 8 PMs … squads" elsewhere in the paragraph does not. */

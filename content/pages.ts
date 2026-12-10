@@ -54,14 +54,14 @@ export const FRONT = {
     },
     {
       kicker: "Business · Leadership",
-      title: "Up to four squads, across the whole app",
-      body: `Head of Product since May 2024, reporting to the CPO. I lead a product team that grew to cover up to ${f("squadsBuilt")} squads, and I recruited and coached ${f("pmsCoached")} PMs. Together we deliver across the whole app: onboarding, data, the wallet, finance and KYC, and the marketing tools. I stay hands-on where it counts.`,
+      title: "A team of up to four PMs, across the whole app",
+      body: `Head of Product since May 2024, reporting to the CPO. I built and led a product team of up to ${f("squadsBuilt")} PMs, hired, onboarded and coached ${f("pmsCoached")} PMs in total, and I direct the design team. Together we deliver across the whole app: onboarding, data, the wallet, finance and KYC, and the marketing tools.`,
     },
   ],
   numbers: [
     { value: f("tokensMultiple"), label: "more digital tokens held on the platform, after launching a \"the more you hold, the more you get\" model" },
     { value: f("squadsAligned"), label: "tech squads aligned on one migration" },
-    { value: f("pmsCoached"), label: "PMs recruited and coached" },
+    { value: f("pmsCoached"), label: "PMs hired, onboarded and coached" },
     { value: f("incidents"), label: "incidents at launch" },
   ],
   before: {
