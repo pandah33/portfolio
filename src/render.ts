@@ -91,7 +91,7 @@ ${FRONT.lead.map((p, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>
 <ol>
 ${CORRECTIONS.map((c) => `<li>${esc(c.text)} <a href="${esc(c.href)}" class="src">${esc(c.where)} PR →</a></li>`).join("\n")}
 </ol>
-<p class="fine">The builder in every case was an AI too. The fixes sit in open pull requests until they are merged.</p>
+<p class="fine">The builder in every case was an AI too.</p>
 </section>
 <figure class="flow">
 <ol class="flow-steps" aria-label="How every change ships">
@@ -122,7 +122,7 @@ ${ARTICLES.slice(1).map((a) => `<article>
 <h2><a href="/${a.slug}/">${esc(a.title)}</a></h2>
 <p class="dek">${esc(a.headline)}</p>
 <p>${esc(a.teaser)}</p>
-<p class="jump"><a href="/${a.slug}/">Read the story →</a> · <a href="${esc(a.code)}">Pull request</a></p>
+<p class="jump"><a href="/${a.slug}/">Read the story →</a> · <a href="${esc(a.code)}">Code</a></p>
 </article>`).join("\n")}
 <article>
 <p class="kicker">${esc(FRONT.before.kicker)}</p>
@@ -156,14 +156,14 @@ export function articlePage(a: Article, edition: Edition): string {
 <div class="story-body">
 ${a.body.map((s, i) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
 ${s.paragraphs.map((p, j) => `<p${i === 0 && j === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>`).join("\n")}`).join("\n")}
-<p class="jump"><a href="${esc(a.code)}">Read the pull request →</a></p>
+<p class="jump"><a href="${esc(a.code)}">Read the code →</a></p>
 </div>
 <aside class="record" aria-labelledby="rec-h">
 <h2 id="rec-h">The record</h2>
 <dl>
 ${a.record.map((r) => `<div><dt>${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("\n")}
 </dl>
-<p class="fine">Each figure comes from a command run on the code in the linked pull request, which is open until merged; sources in <code>content/facts.ts</code>.</p>
+<p class="fine">Each figure comes from a command run on the repository; sources in <code>content/facts.ts</code>.</p>
 </aside>
 </div>
 ${a.letters ? `<section class="letters" aria-labelledby="let-h">
