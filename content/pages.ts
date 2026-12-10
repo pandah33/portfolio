@@ -20,12 +20,8 @@ export const LINKS = {
   fitness: "https://github.com/pandah33/ai-fitness-coach",
 };
 
-/** Where the evidence lives today. Point these back at the repositories once the stacked pull requests are merged. */
-export const EVIDENCE = {
-  harness: `${LINKS.harness}/pull/4`,
-  snapo: `${LINKS.snapo}/pull/10`,
-  fitness: `${LINKS.fitness}/pull/5`,
-};
+/** Where the code lives: the stacked pull requests are merged, so each story links to its repository. */
+export const EVIDENCE = LINKS;
 
 /** Real catches by judges and evals, each linked to the pull request where it was found and fixed. */
 export const CORRECTIONS: { text: string; href: string; where: string }[] = [

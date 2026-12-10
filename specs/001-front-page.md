@@ -45,7 +45,7 @@ in `content/` so text changes never touch layout code.
 
 ## Build notes
 - A `--relative` preview build (`dist-preview/`) exists for hosts without directory indexes (used for the private preview); the published site uses `dist/`.
-- "Code" links point to the open stacked pull requests (`EVIDENCE` in content/pages.ts) until they are merged; then point them back at the repositories.
+- "Code" links pointed to the open stacked pull requests until they were merged (2026-12-10); they now point at the repositories.
 
 ### Judge round 1 (opus, combined spec/code/public) → fixes
 - Snapo record no longer overlaps ("25 → 0" column sizes to content). Correction about the rewritten criterion now links to Snapo #2.
