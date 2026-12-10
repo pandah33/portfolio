@@ -133,11 +133,11 @@ test("AC8: no runtime JavaScript, no trackers; fonts are the only external host"
   }
 });
 
-test("contact: LinkedIn provided by the owner; email stays a placeholder until given", () => {
+test("contact: LinkedIn only; no public email (owner's choice)", () => {
   const front = SITE["index.html"];
   assert.match(front, /href="https:\/\/www\.linkedin\.com\/in\/yann-bienia-47867ba7\/"/);
   assert.doesNotMatch(front, /mailto:/);
-  assert.match(front, /address coming/);
+  assert.doesNotMatch(front, /@[a-z0-9-]+\.[a-z]{2,}|address coming/i);
 });
 
 // WCAG contrast for each text/background pair, in the day and night editions.

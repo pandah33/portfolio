@@ -17,7 +17,7 @@ const longDate = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "long", d
 function contact(): string {
   const items = [
     SITE.linkedin ? `<a href="${esc(SITE.linkedin)}">LinkedIn</a>` : `<span class="placeholder">LinkedIn — link coming</span>`,
-    SITE.email ? `<a href="mailto:${esc(SITE.email)}">Email</a>` : `<span class="placeholder">Email — address coming</span>`,
+    ...(SITE.email ? [`<a href="mailto:${esc(SITE.email)}">Email</a>`] : []),
     `<a href="${SITE.github}">github.com/pandah33</a>`,
   ];
   return items.join("");

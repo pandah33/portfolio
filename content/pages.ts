@@ -9,7 +9,7 @@ export const SITE = {
   employer: "Head of Product at Socios.com",
   city: "Madrid",
   github: "https://github.com/pandah33",
-  // Placeholders until the owner provides real links (spec 001, out of scope).
+  // No public email, by the owner's choice (2026-12-10): LinkedIn is the contact.
   linkedin: "https://www.linkedin.com/in/yann-bienia-47867ba7/" as string | null,
   email: null as string | null,
 };
