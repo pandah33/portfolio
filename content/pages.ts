@@ -53,9 +53,9 @@ export const FRONT = {
       body: `A regulatory migration across the whole app. I benchmarked providers, set the scope and aligned all ${f("squadsAligned")} tech squads; it landed on the deadline with zero incidents. The password became a passkey: one-tap access.`,
     },
     {
-      kicker: "Business · Team",
-      title: "Up to four squads, still hands-on",
-      body: `Head of Product since May 2024, reporting to the CPO. My product team grew to cover up to ${f("squadsBuilt")} squads; I recruited and coached ${f("pmsCoached")} PMs, and I still do the daily PM work, including the back-office tools the partnerships teams rely on.`,
+      kicker: "Business · Leadership",
+      title: "Up to four squads, across the whole app",
+      body: `Head of Product since May 2024, reporting to the CPO. I lead a product team that grew to cover up to ${f("squadsBuilt")} squads, and I recruited and coached ${f("pmsCoached")} PMs. Together we deliver across the whole app: onboarding, data, the wallet, finance and KYC, and the marketing tools. I stay hands-on where it counts.`,
     },
   ],
   numbers: [
