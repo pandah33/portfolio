@@ -68,7 +68,9 @@ export const HOW = [
   { title: "New domains, quickly", text: "Internal bank tools, digital wallets, back-office tools for partner teams. I learn a new domain quickly and explain it in plain words." },
 ];
 
+/** Hidden until the first project (Snapo) is online: an empty "coming soon" section reads as unfinished. */
 export const PROJECTS = {
+  show: false,
   title: "Side projects",
   text: "Things I build on my own time, with AI agents and evals. Coming next on this page.",
 };

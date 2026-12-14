@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pages } from "../scripts/build.ts";
 import { FACTS, type Fact } from "../content/facts.ts";
-import { ROLES, HOW } from "../content/pages.ts";
+import { ROLES, HOW, PROJECTS } from "../content/pages.ts";
 
 const EDITION = { date: new Date("2026-12-09T12:00:00Z"), commit: "abc1234" };
 const SITE = pages(EDITION);
@@ -99,10 +99,11 @@ test("AC5: public wording rules", () => {
 
 test("home page: hero, key figures, experience, how I work, side projects, contact", () => {
   const home = SITE["index.html"];
-  for (const id of ['id="experience"', 'id="how"', 'id="projects"', 'aria-label="Key figures"']) assert.ok(home.includes(id), id);
+  for (const id of ['id="experience"', 'id="how"', 'aria-label="Key figures"']) assert.ok(home.includes(id), id);
   for (const r of ROLES) assert.ok(home.includes(r.title) && home.includes(r.company), r.title);
   for (const h of HOW) assert.ok(home.includes(h.title), h.title);
   assert.deepEqual(Object.keys(SITE).sort(), ["404.html", "index.html"]);
+  assert.equal(home.includes('id="projects"'), PROJECTS.show, "side projects shown only when switched on");
 });
 
 test("role bullets are trusted markup: only <strong> and entities", () => {
