@@ -36,7 +36,7 @@ export const ROLES: Role[] = [
     dates: "May 2024 – today",
     intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I set the product roadmap for the whole app, reporting to the CPO. I built and led a product team of up to ${f("teamSize")} PMs, and direct the design team.`,
     bullets: [
-      `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I led the product rebuild around it, backed by our data and user research.`,
+      `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I drove the product rebuild around it, backed by our data and user research.`,
       `<strong>${f("accounts")} account base</strong> switched to a new wallet model where users control their own funds: I owned this year-long, regulation-driven project, coordinating every team across the company. Delivered on time with <strong>no incidents</strong>.`,
       "Shipped across the whole app: onboarding, data, wallets, the rewards marketplace with auctions, finance &amp; KYC, and the marketing tools.",
       "Leading the app redesign around user activation, as part of its AI-first rewrite (not live yet).",
