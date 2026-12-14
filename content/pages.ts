@@ -23,7 +23,7 @@ export const HERO = {
 export const FIGURES = [
   { value: f("yearsInProduct"), label: "years in product, from data analysis to leading a product team" },
   { value: f("tokensMultiple"), label: "more digital tokens held on the platform since I became Head of Product" },
-  { value: f("pmsCoached"), label: "PMs hired and coached as Head of Product" },
+  { value: f("teamSize"), label: "PMs in the product team I built and led as Head of Product" },
 ];
 
 export interface Role { title: string; company: string; dates: string; intro?: string; bullets: string[] }

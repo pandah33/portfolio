@@ -28,8 +28,7 @@ dependencies. Dev dependencies: TypeScript and Node types only.
   its source. Tests fail on any unregistered number.
 - **Wording follows the CV of 2026-12-11.** "Since I became Head of Product" rather than "since May 2024" for the 6×; the value-per-user move was the company's decision, Yann led the product rebuild around it.
 - **Public wording rules** (from the owner): no crypto jargon (say "digital tokens", "wallet where
-  users own their keys"); no active-user numbers from employers ("2M+ account base" for the wallet migration is allowed, owner 2026-12-14; never "users"); "a product team of up to 4 PMs", "8 PMs hired,
-  onboarded & coached" (CV 2026 wording) — never "team of 8 PMs"; don't claim to have led the AI factory alone or to manage
+  users own their keys"); no active-user numbers from employers ("2M+ account base" for the wallet migration is allowed, owner 2026-12-14; never "users"); "a product team of up to 4 PMs" — no "8 PMs in total" (owner, 2026-12-14), never "team of 8 PMs"; don't claim to have led the AI factory alone or to manage
   engineers; the poker app is strategy training with no real money.
 - **No runtime JavaScript, no tracking.**
 - **Text sounds like Yann wrote it**: plain, first person where it fits, no hype words.
