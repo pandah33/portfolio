@@ -34,11 +34,10 @@ export const ROLES: Role[] = [
     title: "Head of Product",
     company: "Socios.com",
     dates: "May 2024 – today",
-    intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I set the product roadmap for the whole app, reporting to the CPO. I built and led a product team of up to ${f("teamSize")} PMs, and direct the design team.`,
+    intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I set the product roadmap for the whole app (onboarding & KYC, wallets, rewards marketplace, marketing tools), reporting to the CPO. I built and led a product team of up to ${f("teamSize")} PMs, and direct the design team.`,
     bullets: [
       `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I drove the product rebuild around it, backed by our data and user research.`,
       `Headed the year-long, regulatory-driven switch to a wallet where users control their own funds, across a <strong>${f("accounts")} account base</strong>: coordinated every team company-wide, delivered on time with <strong>no incidents</strong>.`,
-      "Shipped across the whole app: onboarding, data, wallets, the rewards marketplace with auctions, finance &amp; KYC, and the marketing tools.",
       "Leading the app redesign around user activation, as part of its AI-first rewrite (not live yet).",
       "Ran user discovery with the UX research team, defining the core test scenarios and joining user sessions.",
       `Co-built our AI delivery model with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: kept our delivery pace with a <strong>much smaller engineering team</strong>.`,
