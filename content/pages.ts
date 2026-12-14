@@ -14,7 +14,7 @@ export const SITE = {
 export const HERO = {
   eyebrow: "Product leader · Consumer fintech & mobile apps · Madrid",
   headline: "I lead consumer apps, and I still build.",
-  intro: `Product leader with ${f("yearsInProduct")} years of experience, leading a consumer fintech mobile app where tokens held have grown ${f("tokensMultiple")} since I became Head of Product. I built and coached a PM team, led our regulatory wallet switch across a ${f("accounts")} account base with no incidents, and moved the product team onto the AI-assisted delivery I helped build. I started in capital markets at Société Générale, as a data analyst, then as product manager of data products used by traders.`,
+  intro: `Product leader for fintech and mobile apps with ${f("yearsInProduct")} years of experience across consumer wallets, rewards, KYC and capital markets data products. Owned our regulatory wallet switch across a ${f("accounts")} account base, from vendor choice to launch, with no incidents, led the product rebuild that grew tokens held ${f("tokensMultiple")}, built and coached a PM team, and moved our product org onto an AI factory I co-built.`,
   open: "Open to Head of Product, Lead and Senior PM roles · Madrid hybrid or remote in Europe · French, English, Spanish",
   phone: { label: "Digital tokens held", value: f("tokensMultiple"), since: "since I became Head of Product" },
   badges: [`Wallet migration · ${f("accounts")} accounts`, "AI delivery, co-built with tech"],
