@@ -75,7 +75,7 @@ test("AC4: the figure check catches invented, reused and disguised numbers", () 
   const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "fired 8 people", '<a title="37">x</a>', "sixty squads", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads",
     '<img alt="37 reviews">', '<a aria-label="up 40%">x</a>', "<title>12 wins</title>", "37 %"];
   for (const c of cases) assert.notDeepEqual(figureProblems(c), [], c);
-  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "12 tech squads"]) assert.deepEqual(figureProblems(c), [], c);
+  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "8 PMs hired"]) assert.deepEqual(figureProblems(c), [], c);
 });
 
 test("every fact has a source and is used somewhere", () => {

@@ -46,7 +46,7 @@ export const FRONT = {
     {
       kicker: "Business · Socios.com",
       title: "A wallet where users own their keys, shipped on deadline",
-      body: `A regulatory migration across the whole app. I benchmarked providers, set the scope and aligned all ${f("squadsAligned")} tech squads; it landed on the deadline with zero incidents. The password became a passkey: one-tap access.`,
+      body: `A regulatory migration across the whole app. I benchmarked providers, set the scope and coordinated every team across the company. It was delivered on time with zero incidents.`,
     },
     {
       kicker: "Business · Leadership",
@@ -56,7 +56,7 @@ export const FRONT = {
   ],
   numbers: [
     { value: f("tokensMultiple"), label: "more digital tokens held on the platform, after launching a \"the more you hold, the more you get\" model" },
-    { value: f("squadsAligned"), label: "tech squads aligned on one migration" },
+    { value: f("yearsInProduct"), label: "years in product, from data analysis to leading a product team" },
     { value: f("pmsCoached"), label: "PMs hired, onboarded and coached" },
     { value: f("incidents"), label: "incidents at launch" },
   ],
@@ -65,7 +65,7 @@ export const FRONT = {
     title: `${f("yearsAtBank")} years in a bank`,
     body: "From data analyst to product manager, where a computer science and maths background met product work. Then data PM and senior PM at Socios.com, setting up the data and CRM stack that marketing and the product teams work from.",
   },
-  wanted: "Head of Product / AI PM. Consumer apps for learning and personal progress, fintech, AI. Madrid (hybrid) or remote from Spain. French, English, Spanish. Sustainable pace.",
+  wanted: "Head of Product / AI PM. Consumer apps for learning and personal progress, fintech, AI. Madrid (hybrid) or remote in Europe. French, English, Spanish. Sustainable pace.",
 };
 
 export interface Article {

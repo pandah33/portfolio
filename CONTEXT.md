@@ -3,8 +3,8 @@
 Living context (layer 2). Read at the start of every session. Newest first. Keep it short.
 
 ## Now
-- **State:** spec 001 approved; first build on `feat/gazette-v1`.
-- **In progress:** specs/001-front-page.md
+- **State:** v1 merged (2026-12-10). Not deployed yet (2026-12-14).
+- **In progress:** wording aligned with the CV of 2026-12-11.
 - **Next:** judge 001; owner provides contact links; owner decides on deployment.
 
 ## Decisions

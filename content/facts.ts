@@ -8,7 +8,6 @@ export const FACTS = {
   yearsInProduct: { value: "9", label: "years in product", source: "About Yann: 9+ years of product experience" },
   yearsAtBank: { value: "7", label: "years at Société Générale", source: "About Yann: Société Générale (7 years)" },
   tokensMultiple: { value: "6×", label: "more digital tokens held on the platform", source: "About Yann: best data result, 6x" },
-  squadsAligned: { value: "12", label: "tech squads aligned on one migration", source: "About Yann: aligned all 12 tech squads" },
   pmsCoached: { value: "8", label: "PMs hired, onboarded and coached in total", source: "CV 2026: hired, onboarded and coached 8 PMs in total" },
   squadsBuilt: { value: "4", label: "PMs at most in the product team I built and led", source: "CV 2026: built and led a product team of up to 4 PMs" },
   incidents: { value: "0", label: "incidents at launch", source: "About Yann: zero incidents" },
