@@ -14,7 +14,7 @@ export const SITE = {
 export const HERO = {
   eyebrow: "Product leader · Consumer fintech & mobile apps · Madrid",
   headline: "I lead consumer apps, and I still build.",
-  intro: `Product leader for fintech and mobile apps with ${f("yearsInProduct")} years of experience across consumer wallets, rewards, KYC and capital markets data products. Owned our regulatory wallet switch across a ${f("accounts")} account base, from vendor choice to launch, with no incidents, led the product rebuild that grew tokens held ${f("tokensMultiple")}, built and coached a PM team, and moved our product org onto an AI factory I co-built.`,
+  intro: `Product leader for fintech and mobile apps with ${f("yearsInProduct")} years of experience across consumer wallets, rewards, KYC and capital markets data products. Owned our regulatory wallet switch across a ${f("accounts")} account base, from vendor choice to launch, with no incidents, led the product rebuild that grew tokens held ${f("tokensMultiple")}, built and coached a PM team, and moved our product org to AI-native delivery.`,
   open: "Open to Head of Product, Lead and Senior PM roles · Madrid hybrid or remote in Europe · French, English, Spanish",
   phone: { label: "Digital tokens held", value: f("tokensMultiple"), since: "since I became Head of Product" },
   badges: [`Wallet migration · ${f("accounts")} accounts`, "AI delivery, co-built with tech"],
@@ -37,11 +37,11 @@ export const ROLES: Role[] = [
     intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I set the product roadmap for the whole app, reporting to the CPO. I built and led a product team of up to ${f("teamSize")} PMs, and direct the design team.`,
     bullets: [
       `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I drove the product rebuild around it, backed by our data and user research.`,
-      `<strong>${f("accounts")} account base</strong> switched to a new wallet model where users control their own funds: I owned this year-long, regulation-driven project, coordinating every team across the company. Delivered on time with <strong>no incidents</strong>.`,
+      `Headed the year-long, regulatory-driven switch to a wallet where users control their own funds, across a <strong>${f("accounts")} account base</strong>: coordinated every team company-wide, delivered on time with <strong>no incidents</strong>.`,
       "Shipped across the whole app: onboarding, data, wallets, the rewards marketplace with auctions, finance &amp; KYC, and the marketing tools.",
-      "Leading the app redesign around user activation, as part of its AI-first rewrite (not live yet).",
+      "Leading the app redesign around user activation at the CEO's request, as part of its AI-first rewrite (not live yet).",
       "Ran user discovery with the UX research team, defining the core test scenarios and joining user sessions.",
-      `Co-built our "AI factory" with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: same delivery pace with <strong>far less coordination overhead</strong>.`,
+      `Co-built our AI delivery model with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: same delivery pace with <strong>far less coordination overhead</strong>.`,
     ],
   },
   {
@@ -49,7 +49,7 @@ export const ROLES: Role[] = [
     company: "Socios.com",
     dates: "October 2022 – May 2024",
     bullets: [
-      "Set up the data &amp; CRM stack (Braze for lifecycle messaging, Adjust for mobile attribution, Google Analytics) and coached marketing and product teams to base their decisions on it.",
+      "Set up the data &amp; CRM stack (Braze, Adjust, Google Analytics) and coached marketing and product teams to use it for lifecycle and attribution decisions.",
       "Owned the migration of the wallet, the core of the app, in the full rewrite to React Native (mobile) and React (web).",
     ],
   },
@@ -59,8 +59,8 @@ export const ROLES: Role[] = [
     dates: "October 2015 – September 2022",
     intro: "Started as a data analyst (market risk) and Python developer on the financing desk, then moved into product as Product Manager.",
     bullets: [
-      `Led product for a low-code / no-code platform used by <strong>${f("platformUsers")} employees</strong>, migrating legacy VBA tools to a secure Python-based system, with a <strong>${f("buildersGrowth")} increase</strong> in employees building their own apps.`,
-      "Built an application from scratch to monitor collateralized financing activity, owning it from discovery with traders and risk-modelling teams through delivery and support.",
+      `Led product for a low-code platform used by <strong>${f("platformUsers")} employees</strong>, migrating legacy VBA tools to a secure Python-based system and growing the number of employees building their own apps by <strong>${f("buildersGrowth")}</strong>.`,
+      "Built a financing-monitoring application from scratch, owning it from discovery with traders and risk-modelling teams through delivery and support.",
     ],
   },
 ];
