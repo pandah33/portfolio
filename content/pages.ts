@@ -39,7 +39,7 @@ export const ROLES: Role[] = [
       `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I drove the product rebuild around it, backed by our data and user research.`,
       `Headed the year-long, regulatory-driven switch to a wallet where users control their own funds, across a <strong>${f("accounts")} account base</strong>: coordinated every team company-wide, delivered on time with <strong>no incidents</strong>.`,
       "Shipped across the whole app: onboarding, data, wallets, the rewards marketplace with auctions, finance &amp; KYC, and the marketing tools.",
-      "Leading the app redesign around user activation at the CEO's request, as part of its AI-first rewrite (not live yet).",
+      "Leading the app redesign around user activation, as part of its AI-first rewrite (not live yet).",
       "Ran user discovery with the UX research team, defining the core test scenarios and joining user sessions.",
       `Co-built our AI delivery model with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: same delivery pace with <strong>far less coordination overhead</strong>.`,
     ],
