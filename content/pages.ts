@@ -34,7 +34,7 @@ export const ROLES: Role[] = [
     title: "Head of Product",
     company: "Socios.com",
     dates: "May 2024 – today",
-    intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I built and led a product team of up to ${f("teamSize")} PMs. I also direct the design team and report to the CPO.`,
+    intro: `Regulated consumer fintech app (iOS, Android and web) where fans buy and hold digital tokens from their clubs and earn rewards. I set the product roadmap for the whole app, reporting to the CPO. I built and led a product team of up to ${f("teamSize")} PMs, and direct the design team.`,
     bullets: [
       `Tokens held on the platform have grown <strong>${f("tokensMultiple")}</strong> since I became Head of Product: when the company moved to value per user, I led the product rebuild around it, backed by our data and user research.`,
       `<strong>${f("accounts")} account base</strong> switched to a new wallet model where users control their own funds: I owned this year-long, regulation-driven project, coordinating every team across the company. Delivered on time with <strong>no incidents</strong>.`,
