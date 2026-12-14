@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pages } from "../scripts/build.ts";
 import { FACTS, type Fact } from "../content/facts.ts";
-import { CORRECTIONS, ARTICLES } from "../content/pages.ts";
+import { ROLES, HOW } from "../content/pages.ts";
 
 const EDITION = { date: new Date("2026-12-09T12:00:00Z"), commit: "abc1234" };
 const SITE = pages(EDITION);
@@ -59,7 +59,7 @@ function figureProblems(html: string): string[] {
     const token = m[0].replace(/^[("'“]+|[)"'”.,;:!?…]+$/g, "");
     if (NAMES_WITH_DIGITS.has(token)) continue;
     // A figure is a number with an optional suffix; it must match a registered value exactly.
-    const fig = token.match(/^(\d+(?:[.,]\d+)*)(×|%|th)?$/);
+    const fig = token.match(/^(\d+(?:[.,]\d+)*)(×|%|th|\+|M\+)?$/);
     if (!fig) { problems.push(token); continue; }
     if (!values.has(token) || !meaningMatches(token, text, m.index ?? 0)) problems.push(token);
   }
@@ -72,10 +72,10 @@ test("AC4: every figure a reader sees is a registered fact, used with its own su
 });
 
 test("AC4: the figure check catches invented, reused and disguised numbers", () => {
-  const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "fired 8 people", '<a title="37">x</a>', "sixty squads", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads",
+  const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "fired 8 people", '<a title="37">x</a>', "sixty squads", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads", "3M+ accounts", "2M+ users",
     '<img alt="37 reviews">', '<a aria-label="up 40%">x</a>', "<title>12 wins</title>", "37 %"];
   for (const c of cases) assert.notDeepEqual(figureProblems(c), [], c);
-  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "12 tech squads"]) assert.deepEqual(figureProblems(c), [], c);
+  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "8 PMs hired"]) assert.deepEqual(figureProblems(c), [], c);
 });
 
 test("every fact has a source and is used somewhere", () => {
@@ -88,26 +88,25 @@ test("every fact has a source and is used somewhere", () => {
 
 test("AC5: public wording rules", () => {
   const banned = [/\bstaking\b/i, /non-?custodial/i, /\bweb3\b/i, /fan tokens?/i, /\bcrypto/i, /\bblockchain\b/i, /\bNFTs?\b/i,
-    /team of \d+ PMs/i, /\b(MAU|monthly active|active users|million users)\b/i, /led the AI factory/i, /\breal[- ]money (games?|play)\b/i, /\bgambl/i,
+    /team of \d+ PMs/i, /\b(MAU|monthly active|active users|million users|\d+M\+? users)\b/i, /led the AI factory/i, /\breal[- ]money (games?|play)\b/i, /\bgambl/i,
     /\b(revolutionary|cutting-edge|game-?changer|synerg|leverag(e|ing)|passionate|rockstar|ninja)\b/i];
   for (const [path, html] of Object.entries(SITE)) {
     const t = visibleText(html);
     for (const re of banned) assert.doesNotMatch(t, re, `${path}: ${re}`);
   }
-  assert.match(visibleText(SITE["index.html"]), /no real money/i);
   for (const [path, html] of Object.entries(SITE)) assert.doesNotMatch(visibleText(html), /\b(on-?chain|DeFi|airdrops?|mint(ing)?|self-?custody)\b/i, path);
 });
 
-test("AC1–AC3: pages and their parts", () => {
-  const front = SITE["index.html"];
-  for (const part of ["The Product Gazette", "Corrections &amp; clarifications", "By the numbers", "Situation wanted", "Fig. 1"]) assert.ok(front.includes(part), part);
-  for (const c of CORRECTIONS) assert.ok(front.includes(c.href), c.href);
-  for (const a of ARTICLES) {
-    const html = SITE[`${a.slug}/index.html`];
-    assert.ok(html, a.slug);
-    assert.ok(html.includes("The record") && html.includes(a.code), a.slug);
-  }
-  assert.ok(SITE["colophon/index.html"].includes("How this paper is made"));
+test("home page: hero, key figures, experience, how I work, side projects, contact", () => {
+  const home = SITE["index.html"];
+  for (const id of ['id="experience"', 'id="how"', 'id="projects"', 'aria-label="Key figures"']) assert.ok(home.includes(id), id);
+  for (const r of ROLES) assert.ok(home.includes(r.title) && home.includes(r.company), r.title);
+  for (const h of HOW) assert.ok(home.includes(h.title), h.title);
+  assert.deepEqual(Object.keys(SITE).sort(), ["404.html", "index.html"]);
+});
+
+test("role bullets are trusted markup: only <strong> and entities", () => {
+  for (const r of ROLES) for (const b of r.bullets) assert.doesNotMatch(b.replace(/<\/?strong>/g, ""), /<|&(?!amp;)/, b);
 });
 
 test("AC6: structure — one h1, skip link, landmarks, lang, internal links resolve", () => {
@@ -147,15 +146,18 @@ function lum(hex: string): number {
 }
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
-test("AC6: text contrast ≥ 4.5:1 in day and night editions", () => {
+test("AC6: text contrast ≥ 4.5:1 in light and dark", () => {
   const css = readFileSync("src/styles.css", "utf8");
   const day = css.slice(0, css.indexOf("@media (prefers-color-scheme: dark)"));
   const night = css.slice(css.indexOf("@media (prefers-color-scheme: dark)"));
   const v = (block: string, name: string) => block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i"))![1];
   for (const block of [day, night]) {
-    for (const fg of ["ink", "red", "muted"]) assert.ok(ratio(v(block, fg), v(block, "paper")) >= 4.5, `${fg}: ${ratio(v(block, fg), v(block, "paper")).toFixed(2)}`);
-    assert.ok(ratio(v(block, "paper"), v(block, "ink")) >= 4.5);
+    for (const fg of ["ink", "accent-ink", "muted"]) assert.ok(ratio(v(block, fg), v(block, "paper")) >= 4.5, `${fg}: ${ratio(v(block, fg), v(block, "paper")).toFixed(2)}`);
+    assert.ok(ratio(v(block, "muted"), v(block, "card")) >= 4.5, "muted on card");
   }
-  assert.ok(ratio("#ffffff", v(day, "red")) >= 4.5, "white on red (human merge)");
-  assert.ok(ratio("#15140f", v(night, "red")) >= 4.5, "dark on red (night)");
+  const orange = v(day, "orange");
+  assert.ok(ratio("#0e1012", orange) >= 4.5, "dark text on orange");
+  assert.ok(ratio("#ff7a45", "#0e1012") >= 4.5 && ratio("#c8cad3", "#0e1012") >= 4.5, "figures band");
+  assert.ok(ratio("#55585f", "#ffffff") >= 4.5, "phone labels");
+  assert.ok(ratio("#0e1012", v(day, "lilac-strong")) >= 4.5, "lilac badge");
 });

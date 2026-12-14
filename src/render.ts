@@ -1,31 +1,12 @@
-// HTML templates. Every string from content goes through esc(); markup lives only here.
-import { fact } from "../content/facts.ts";
-import { SITE, FRONT, ARTICLES, CORRECTIONS, COLOPHON, LINKS, type Article } from "../content/pages.ts";
+// HTML templates. Content strings go through esc(), except role bullets, which are trusted markup
+// from content/pages.ts limited to <strong> and entities (checked by a test).
+import { SITE, HERO, FIGURES, ROLES, HOW, PROJECTS, FOOTER } from "../content/pages.ts";
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export interface Edition { date: Date; commit: string }
 
-const ROMAN = (n: number) => {
-  const map: [number, string][] = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
-  let out = "";
-  for (const [v, r] of map) while (n >= v) { out += r; n -= v; }
-  return out;
-};
-const longDate = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
-
-function contact(): string {
-  const items = [
-    SITE.linkedin ? `<a href="${esc(SITE.linkedin)}">LinkedIn</a>` : `<span class="placeholder">LinkedIn — link coming</span>`,
-    ...(SITE.email ? [`<a href="mailto:${esc(SITE.email)}">Email</a>`] : []),
-    `<a href="${SITE.github}">github.com/pandah33</a>`,
-  ];
-  return items.join("");
-}
-
-function layout(opts: { title: string; description: string; path: string; edition: Edition; body: string; current: string }): string {
-  const nav = [["/", "Front page"], ["/harness/", "Technology"], ["/snapo/", "Games"], ["/fitness-coach/", "Health"], ["/colophon/", "Colophon"]]
-    .map(([href, label]) => `<a href="${href}"${href === opts.current ? ' aria-current="page"' : ""}>${label}</a>`).join("");
+function layout(opts: { title: string; description: string; body: string }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -36,162 +17,108 @@ function layout(opts: { title: string; description: string; path: string; editio
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the paper</a>
-<div class="paper">
-<div class="dateline">
-<span>${SITE.city} · <time datetime="${opts.edition.date.toISOString().slice(0, 10)}">${longDate(opts.edition.date)}</time></span>
-<span>Vol. ${ROMAN(9)} · ${fact("yearsInProduct")} years in product · Late edition, set from commit <code class="sha">${esc(opts.edition.commit)}</code></span>
-<nav aria-label="Sections">${nav}</nav>
-</div>
-<header class="masthead">
-<p class="ear ear-left">Est. 2026<br>in ${SITE.city}</p>
-<p class="title"><a href="/" aria-label="${SITE.name}, front page">${SITE.name}</a></p>
-<p class="ear ear-right">Price: free<br>No cookies,<br>no trackers</p>
-<p class="owner">${SITE.owner} · ${esc(SITE.employer)} · ${esc(SITE.tagline)}</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="name" href="/">${esc(SITE.owner)}</a>
+<nav aria-label="Main">
+<a href="/#experience">Experience</a>
+<a href="/#how">How I work</a>
+<a href="/#projects">Side projects</a>
+<a class="pill" href="${esc(SITE.linkedin)}">LinkedIn</a>
+</nav>
 </header>
 <main id="main">
 ${opts.body}
 </main>
-<footer class="foot" id="classifieds">
-<div class="classified">
-<p class="label">Classifieds · Situation wanted</p>
-<p class="wanted"><strong>${esc(FRONT.wanted.split(".")[0])}.</strong>${esc(FRONT.wanted.slice(FRONT.wanted.indexOf(".") + 1))}</p>
-<p class="contact">${contact()}</p>
+<footer class="foot">
+<div class="wrap foot-row">
+<p class="foot-h">${esc(FOOTER.headline)}</p>
+<p class="actions">
+<a class="btn dark" href="${esc(SITE.linkedin)}">LinkedIn</a>
+<a class="btn line" href="${esc(SITE.github)}">GitHub</a>
+</p>
 </div>
-<p class="imprint">Printed on the web. Every figure in this paper is registered with its source and checked before each edition. <a href="/colophon/">How this paper is made</a>.</p>
 </footer>
-</div>
 </body>
 </html>
 `;
 }
 
-export function frontPage(edition: Edition): string {
+function phone(): string {
+  return `<div class="art" aria-hidden="true">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="phone"><div class="screen">
+<div class="notch"></div>
+<p class="ph-label">${esc(HERO.phone.label)}</p>
+<p class="ph-value">${esc(HERO.phone.value)}</p>
+<p class="ph-label">${esc(HERO.phone.since)}</p>
+<div class="bars"><div><span class="bar before"></span><span>Before</span></div><div><span class="bar today"></span><span>Today</span></div></div>
+</div></div>
+<p class="badge b-white">${esc(HERO.badges[0])}</p>
+<p class="badge b-lilac">${esc(HERO.badges[1])}</p>
+</div>`;
+}
+
+export function homePage(_e?: Edition): string {
   const body = `
-<section class="lead" aria-labelledby="lead-h">
-<article class="lead-story">
-<p class="kicker">${esc(FRONT.kicker)}</p>
-<h1 id="lead-h">${esc(FRONT.headline)}</h1>
-<p class="standfirst">${esc(FRONT.standfirst)}</p>
-<div class="columns">
-${FRONT.lead.map((p, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>`).join("\n")}
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">${esc(HERO.eyebrow)}</p>
+<h1>${esc(HERO.headline)}</h1>
+<p class="intro">${esc(HERO.intro)}</p>
+<p class="actions"><a class="btn dark" href="#experience">See my experience</a><a class="btn line" href="${esc(SITE.linkedin)}">Get in touch</a></p>
+<p class="open">${esc(HERO.open)}</p>
 </div>
-<blockquote class="pull"><p>${esc(FRONT.pullQuote)}</p></blockquote>
-<p class="jump"><a href="/harness/">Continued in Technology: how the judges work →</a></p>
-</article>
-<aside class="side">
-<section class="corrections" aria-labelledby="corr-h">
-<h2 id="corr-h">Corrections &amp; clarifications</h2>
-<p class="note">What the judges and evals caught before anything was merged</p>
-<ol>
-${CORRECTIONS.map((c) => `<li>${esc(c.text)} <a href="${esc(c.href)}" class="src">${esc(c.where)} PR →</a></li>`).join("\n")}
-</ol>
-<p class="fine">The builder in every case was an AI too.</p>
-</section>
-<figure class="flow">
-<ol class="flow-steps" aria-label="How every change ships">
-<li>Spec</li><li>Builder</li><li>Judges</li><li>CI</li><li class="human">Human merge</li>
-</ol>
-<figcaption>Fig. 1 — How every change ships.</figcaption>
-</figure>
-</aside>
+${phone()}
 </section>
 
-<section class="business" aria-label="Business">
-${FRONT.business.map((b) => `<article>
-<p class="kicker">${esc(b.kicker)}</p>
-<h2>${esc(b.title)}</h2>
-<p>${esc(b.body)}</p>
-</article>`).join("\n")}
-<aside class="numbers" aria-labelledby="num-h">
-<h2 id="num-h">By the numbers</h2>
-<dl>
-${FRONT.numbers.map((n) => `<div><dt>${esc(n.value)}</dt><dd>${esc(n.label)}</dd></div>`).join("\n")}
+<section class="figures" aria-label="Key figures">
+<dl class="wrap fig-grid">
+${FIGURES.map((x) => `<div><dt>${esc(x.value)}</dt><dd>${esc(x.label)}</dd></div>`).join("\n")}
 </dl>
-</aside>
 </section>
 
-<section class="sections" aria-label="Projects">
-${ARTICLES.slice(1).map((a) => `<article>
-<p class="kicker">${esc(a.section)}</p>
-<h2><a href="/${a.slug}/">${esc(a.title)}</a></h2>
-<p class="dek">${esc(a.headline)}</p>
-<p>${esc(a.teaser)}</p>
-<p class="jump"><a href="/${a.slug}/">Read the story →</a> · <a href="${esc(a.code)}">Code</a></p>
+<section id="experience" class="band" aria-labelledby="exp-h">
+<div class="wrap">
+<h2 id="exp-h">Experience</h2>
+${ROLES.map((r) => `<article class="role">
+<div class="role-head">
+<h3>${esc(r.title)}</h3>
+<p class="company">${esc(r.company)}</p>
+<p class="dates">${esc(r.dates)}</p>
+</div>
+<div class="role-body">
+${r.intro ? `<p>${esc(r.intro)}</p>` : ""}
+${r.bullets.length ? `<ul>\n${r.bullets.map((b) => `<li>${b}</li>`).join("\n")}\n</ul>` : ""}
+</div>
 </article>`).join("\n")}
-<article>
-<p class="kicker">${esc(FRONT.before.kicker)}</p>
-<h2>${esc(FRONT.before.title)}</h2>
-<p>${esc(FRONT.before.body)}</p>
-</article>
+</div>
 </section>
 
-<section class="index" aria-labelledby="idx-h">
-<h2 id="idx-h">Inside</h2>
-<ul>
-${ARTICLES.map((a) => `<li><a href="/${a.slug}/"><span>${esc(a.section)}</span> ${esc(a.title)}</a></li>`).join("\n")}
-<li><a href="/colophon/"><span>Colophon</span> How this paper is made</a></li>
-<li><a href="#classifieds"><span>Classifieds</span> Situation wanted</a></li>
-</ul>
-<p class="harness-link">Built with <a href="${LINKS.harness}">ai-dev-harness</a>.</p>
+<section id="how" class="band lilac" aria-labelledby="how-h">
+<div class="wrap">
+<h2 id="how-h">How I work</h2>
+<div class="cards">
+${HOW.map((h) => `<div class="card"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("\n")}
+</div>
+</div>
+</section>
+
+<section id="projects" class="band" aria-labelledby="proj-h">
+<div class="wrap soon">
+<h2 id="proj-h">${esc(PROJECTS.title)}</h2>
+<p>${esc(PROJECTS.text)}</p>
+</div>
 </section>`;
-  return layout({ title: `${SITE.owner} — ${SITE.name}`, description: FRONT.standfirst, path: "/", edition, body, current: "/" });
+  return layout({ title: SITE.title, description: SITE.description, body });
 }
 
-export function articlePage(a: Article, edition: Edition): string {
-  const body = `
-<article class="story">
-<header class="story-head">
-<p class="kicker">${esc(a.section)} · ${esc(a.title)}</p>
-<h1>${esc(a.headline)}</h1>
-<p class="standfirst">${esc(a.standfirst)}</p>
-<p class="byline">By ${SITE.owner} · <span class="status">${esc(a.status)}</span></p>
-</header>
-<div class="story-grid">
-<div class="story-body">
-${a.body.map((s, i) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
-${s.paragraphs.map((p, j) => `<p${i === 0 && j === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>`).join("\n")}`).join("\n")}
-<p class="jump"><a href="${esc(a.code)}">Read the code →</a></p>
-</div>
-<aside class="record" aria-labelledby="rec-h">
-<h2 id="rec-h">The record</h2>
-<dl>
-${a.record.map((r) => `<div><dt>${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("\n")}
-</dl>
-<p class="fine">Each figure comes from a command run on the repository; sources in <code>content/facts.ts</code>.</p>
-</aside>
-</div>
-${a.letters ? `<section class="letters" aria-labelledby="let-h">
-<h2 id="let-h">Letters from the judges</h2>
-<p class="note">Excerpts from the judges' review reports, lightly trimmed. The fixes are in the pull requests.</p>
-<div class="letter-grid">
-${a.letters.map((l) => `<blockquote><p>${esc(l.text)}</p><footer>— ${esc(l.from)}</footer></blockquote>`).join("\n")}
-</div>
-</section>` : ""}
-</article>`;
-  return layout({ title: `${a.title} — ${SITE.name}`, description: a.standfirst, path: `/${a.slug}/`, edition, body, current: `/${a.slug}/` });
-}
-
-export function colophonPage(edition: Edition): string {
-  const body = `
-<article class="story narrow">
-<header class="story-head">
-<p class="kicker">Colophon</p>
-<h1>${esc(COLOPHON.headline)}</h1>
-</header>
-${COLOPHON.paragraphs.map((p, i) => `<p${i === 0 ? ' class="dropcap"' : ""}>${esc(p)}</p>`).join("\n")}
-<p class="jump"><a href="${LINKS.harness}">The harness →</a></p>
-</article>`;
-  return layout({ title: `Colophon — ${SITE.name}`, description: COLOPHON.paragraphs[0], path: "/colophon/", edition, body, current: "/colophon/" });
-}
-
-export function notFound(edition: Edition): string {
-  return layout({ title: `Page not found — ${SITE.name}`, description: "Page not found", path: "/404", edition, current: "", body: `
-<article class="story narrow"><header class="story-head"><p class="kicker">Stop press</p><h1>This page was pulled from the edition</h1></header>
-<p><a href="/">Back to the front page →</a></p></article>` });
+export function notFound(_e?: Edition): string {
+  return layout({ title: `Page not found · ${SITE.owner}`, description: "Page not found", body: `
+<section class="band wrap"><h1>This page doesn't exist</h1><p><a href="/">Back to the home page</a></p></section>` });
 }

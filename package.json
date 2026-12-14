@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Yann Bienia's portfolio: a static newspaper front page built with ai-dev-harness.",
+  "description": "Yann Bienia's portfolio: a static one-page profile built with ai-dev-harness.",
   "engines": { "node": ">=22.6" },
   "scripts": {
     "build": "node scripts/build.ts",

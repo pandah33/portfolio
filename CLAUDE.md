@@ -6,7 +6,7 @@
 > Living state, decisions and next steps: `CONTEXT.md`.
 
 ## What
-Yann Bienia's portfolio, written as a newspaper front page. Audience: recruiters and hiring
+Yann Bienia's portfolio: a one-page profile (hero, key figures, experience, how I work; side projects to come). Audience: recruiters and hiring
 managers for Head of Product / AI PM roles. Static HTML, no runtime JavaScript.
 
 ## Stack
@@ -26,8 +26,9 @@ dependencies. Dev dependencies: TypeScript and Node types only.
 ## Invariants (never break)
 - **No invented numbers.** Every figure in visible text is registered in `content/facts.ts` with
   its source. Tests fail on any unregistered number.
+- **Wording follows the CV of 2026-12-11.** "Since I became Head of Product" rather than "since May 2024" for the 6×; the value-per-user move was the company's decision, Yann led the product rebuild around it.
 - **Public wording rules** (from the owner): no crypto jargon (say "digital tokens", "wallet where
-  users own their keys"); no user numbers from employers; "a product team of up to 4 PMs", "8 PMs hired,
+  users own their keys"); no active-user numbers from employers ("2M+ account base" for the wallet migration is allowed, owner 2026-12-14; never "users"); "a product team of up to 4 PMs", "8 PMs hired,
   onboarded & coached" (CV 2026 wording) — never "team of 8 PMs"; don't claim to have led the AI factory alone or to manage
   engineers; the poker app is strategy training with no real money.
 - **No runtime JavaScript, no tracking.**
@@ -37,7 +38,7 @@ dependencies. Dev dependencies: TypeScript and Node types only.
 | Path | Purpose |
 |------|---------|
 | `content/facts.ts` | Every figure on the site, with its source |
-| `content/pages.ts` | Page text (front page, articles, colophon) |
+| `content/pages.ts` | Page text (hero, figures, roles, how I work, footer) |
 | `src/render.ts` | HTML templates |
 | `src/styles.css` | One stylesheet: screen, night edition, print |
 | `scripts/build.ts` | Writes `dist/` |
