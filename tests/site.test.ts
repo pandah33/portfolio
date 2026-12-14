@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pages } from "../scripts/build.ts";
 import { FACTS, type Fact } from "../content/facts.ts";
-import { ROLES, HOW } from "../content/pages.ts";
+import { ROLES, HOW, PROJECTS } from "../content/pages.ts";
 
 const EDITION = { date: new Date("2026-12-09T12:00:00Z"), commit: "abc1234" };
 const SITE = pages(EDITION);
@@ -75,7 +75,7 @@ test("AC4: the figure check catches invented, reused and disguised numbers", () 
   const cases = ["We grew revenue 37% in 3 months.", "50% growth", "4 years", "fired 8 people", '<a title="37">x</a>', "sixty squads", "12x faster", "Q3 launch", "v2", "2000 users", "#1 app", "twelve squads", "3M+ accounts", "2M+ users",
     '<img alt="37 reviews">', '<a aria-label="up 40%">x</a>', "<title>12 wins</title>", "37 %"];
   for (const c of cases) assert.notDeepEqual(figureProblems(c), [], c);
-  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "8 PMs hired"]) assert.deepEqual(figureProblems(c), [], c);
+  for (const c of ["On 9 December 2026", "since May 2024", "Fig. 1", "Snapo PR #8", "github.com/pandah33", "4 PMs in the team"]) assert.deepEqual(figureProblems(c), [], c);
 });
 
 test("every fact has a source and is used somewhere", () => {
@@ -99,10 +99,11 @@ test("AC5: public wording rules", () => {
 
 test("home page: hero, key figures, experience, how I work, side projects, contact", () => {
   const home = SITE["index.html"];
-  for (const id of ['id="experience"', 'id="how"', 'id="projects"', 'aria-label="Key figures"']) assert.ok(home.includes(id), id);
+  for (const id of ['id="experience"', 'id="how"', 'aria-label="Key figures"']) assert.ok(home.includes(id), id);
   for (const r of ROLES) assert.ok(home.includes(r.title) && home.includes(r.company), r.title);
   for (const h of HOW) assert.ok(home.includes(h.title), h.title);
   assert.deepEqual(Object.keys(SITE).sort(), ["404.html", "index.html"]);
+  assert.equal(home.includes('id="projects"'), PROJECTS.show, "side projects shown only when switched on");
 });
 
 test("role bullets are trusted markup: only <strong> and entities", () => {

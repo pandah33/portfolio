@@ -28,7 +28,7 @@ function layout(opts: { title: string; description: string; body: string }): str
 <nav aria-label="Main">
 <a href="/#experience">Experience</a>
 <a href="/#how">How I work</a>
-<a href="/#projects">Side projects</a>
+${PROJECTS.show ? `<a href="/#projects">Side projects</a>` : ""}
 <a class="pill" href="${esc(SITE.linkedin)}">LinkedIn</a>
 </nav>
 </header>
@@ -109,12 +109,12 @@ ${HOW.map((h) => `<div class="card"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p
 </div>
 </section>
 
-<section id="projects" class="band" aria-labelledby="proj-h">
+${PROJECTS.show ? `<section id="projects" class="band" aria-labelledby="proj-h">
 <div class="wrap soon">
 <h2 id="proj-h">${esc(PROJECTS.title)}</h2>
 <p>${esc(PROJECTS.text)}</p>
 </div>
-</section>`;
+</section>` : ""}`;
   return layout({ title: SITE.title, description: SITE.description, body });
 }
 
