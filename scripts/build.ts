@@ -2,8 +2,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
-import { ARTICLES } from "../content/pages.ts";
-import { frontPage, articlePage, colophonPage, notFound, type Edition } from "../src/render.ts";
+import { homePage, notFound, type Edition } from "../src/render.ts";
 
 export function edition(): Edition {
   // Reproducible builds: SOURCE_DATE_EPOCH wins, then the last commit, then now.
@@ -18,9 +17,7 @@ export function edition(): Edition {
 }
 
 export function pages(e: Edition): Record<string, string> {
-  const out: Record<string, string> = { "index.html": frontPage(e), "colophon/index.html": colophonPage(e), "404.html": notFound(e) };
-  for (const a of ARTICLES) out[`${a.slug}/index.html`] = articlePage(a, e);
-  return out;
+  return { "index.html": homePage(e), "404.html": notFound(e) };
 }
 
 /** For previews on hosts without directory indexes: relative links ending in index.html. */

@@ -1,6 +1,6 @@
-# The Product Gazette
+# Portfolio
 
-Yann Bienia's portfolio, written as a newspaper front page: Head of Product, building with AI agents.
+Yann Bienia's portfolio: a one-page profile for recruiters (experience, key figures, how I work). Side projects come next.
 
 - Static HTML and one stylesheet, written by TypeScript templates. No JavaScript on the page, no tracking.
 - Every figure on the site is registered with its source in `content/facts.ts`; a test fails on any number that isn't.
