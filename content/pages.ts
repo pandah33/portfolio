@@ -41,7 +41,7 @@ export const ROLES: Role[] = [
       "Shipped across the whole app: onboarding, data, wallets, the rewards marketplace with auctions, finance &amp; KYC, and the marketing tools.",
       "Leading the app redesign around user activation, as part of its AI-first rewrite (not live yet).",
       "Ran user discovery with the UX research team, defining the core test scenarios and joining user sessions.",
-      `Co-built our AI delivery model with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: same delivery pace with <strong>far less coordination overhead</strong>.`,
+      `Co-built our AI delivery model with the tech team: one PRD is the spec, AI agents build from it and judge agents check their work. Then moved the product org onto it from Scrum: kept our delivery pace with a <strong>much smaller engineering team</strong>.`,
     ],
   },
   {
